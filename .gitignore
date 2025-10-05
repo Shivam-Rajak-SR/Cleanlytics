@@ -1,0 +1,26 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Django secret / env
+.env
+*.env
+
+# Virtual environment
+venv/
+venv_cleanlytics/
+ENV/
+env/
+
+# Database
+db.sqlite3
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Django static and media
+staticfiles/
+media/

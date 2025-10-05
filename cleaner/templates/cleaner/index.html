@@ -1,0 +1,252 @@
+{% extends 'cleaner/base.html' %}
+
+{% block title %}Cleanlytics – Data Cleaning & Visualization{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="hero-background">
+        <div class="animated-chart">
+            <div class="chart-bar" style="height: 60%; animation-delay: 0s;"></div>
+            <div class="chart-bar" style="height: 80%; animation-delay: 0.2s;"></div>
+            <div class="chart-bar" style="height: 45%; animation-delay: 0.4s;"></div>
+            <div class="chart-bar" style="height: 90%; animation-delay: 0.6s;"></div>
+            <div class="chart-bar" style="height: 70%; animation-delay: 0.8s;"></div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="hero-content">
+            <div class="coming-soon-badge">
+                <span>Live Now!</span>
+            </div>
+            <h1 class="hero-title">
+                Transforming Raw Data into 
+                <span class="gradient-text">Clean, Visual Insights</span>
+            </h1>
+            <p class="hero-subtitle">
+                Revolutionizing data processing with an intelligent web application that automatically cleans, 
+                analyzes, and visualizes your datasets. Bridging the gap between web development and data science.
+            </p>
+            <div class="hero-buttons">
+                <a href="{% url 'cleaner:app' %}" class="btn btn-primary">
+                    <i class="fas fa-rocket"></i> Launch App
+                </a>
+                <a href="#features" class="btn btn-secondary">
+                    <i class="fas fa-play"></i> Learn More
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Automated</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">5+</span>
+                    <span class="stat-label">Technologies</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">∞</span>
+                    <span class="stat-label">Possibilities</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why This Project Section -->
+<section id="why-project" class="why-project">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Why This Project?</h2>
+            <p class="section-subtitle">Bridging the gap between messy data and meaningful insights</p>
+        </div>
+        <div class="why-content">
+            <div class="why-text">
+                <h3>Data is Everywhere, But Clean Data is Power</h3>
+                <p>
+                    In today's data-driven world, raw information surrounds us constantly. However, the real challenge 
+                    isn't collecting data—it's transforming chaotic, messy datasets into clean, actionable insights 
+                    that drive decision-making.
+                </p>
+                <p>
+                    This project represents the perfect fusion of <strong>web development expertise</strong> and 
+                    <strong>data science innovation</strong>, creating a seamless bridge between technical domains 
+                    that traditionally operate in silos.
+                </p>
+                <div class="why-highlights">
+                    <div class="highlight-item">
+                        <i class="fas fa-lightbulb"></i>
+                        <span>Innovative Problem Solving</span>
+                    </div>
+                    <div class="highlight-item">
+                        <i class="fas fa-code"></i>
+                        <span>Full-Stack Development</span>
+                    </div>
+                    <div class="highlight-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Data Science Integration</span>
+                    </div>
+                </div>
+            </div>
+            <div class="why-visual">
+                <div class="data-flow">
+                    <div class="flow-step">
+                        <i class="fas fa-file-csv"></i>
+                        <span>Raw Data</span>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <i class="fas fa-magic"></i>
+                        <span>AI Cleaning</span>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Visual Insights</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="features">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Powerful Features</h2>
+            <p class="section-subtitle">Everything you need for comprehensive data analysis</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-upload"></i>
+                </div>
+                <h3>File Upload</h3>
+                <p>Seamlessly upload CSV and XLS files with drag-and-drop functionality. Support for multiple file formats and batch processing.</p>
+                <div class="feature-status">✅ Ready</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-broom"></i>
+                </div>
+                <h3>Automatic Cleaning</h3>
+                <p>Intelligent detection and handling of null values, duplicates, and missing data. Advanced algorithms ensure data integrity.</p>
+                <div class="feature-status">✅ Ready</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <h3>Statistical Analysis</h3>
+                <p>Generate comprehensive statistical summaries including mean, median, standard deviation, and distribution analysis.</p>
+                <div class="feature-status">✅ Ready</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3>Data Visualization</h3>
+                <p>Create stunning charts and graphs including bar charts, line plots, histograms, and pie charts with interactive features.</p>
+                <div class="feature-status">✅ Ready</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tech Stack Section -->
+<section id="tech-stack" class="tech-stack">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Technology Stack</h2>
+            <p class="section-subtitle">Built with cutting-edge tools and frameworks</p>
+        </div>
+        <div class="tech-categories">
+            <div class="tech-category">
+                <h3>Backend & Framework</h3>
+                <div class="tech-items">
+                    <div class="tech-item">
+                        <i class="fab fa-python"></i>
+                        <span>Django</span>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fas fa-database"></i>
+                        <span>Python</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tech-category">
+                <h3>Data Science</h3>
+                <div class="tech-items">
+                    <div class="tech-item">
+                        <i class="fas fa-table"></i>
+                        <span>Pandas</span>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fas fa-square-root-alt"></i>
+                        <span>NumPy</span>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Matplotlib</span>
+                    </div>
+                </div>
+            </div>
+            <div class="tech-category">
+                <h3>Frontend</h3>
+                <div class="tech-items">
+                    <div class="tech-item">
+                        <i class="fab fa-html5"></i>
+                        <span>HTML5</span>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fab fa-css3-alt"></i>
+                        <span>CSS3</span>
+                    </div>
+                    <div class="tech-item">
+                        <i class="fab fa-js"></i>
+                        <span>JavaScript</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Project Vision Section -->
+<section class="project-vision">
+    <div class="container">
+        <div class="vision-content">
+            <div class="vision-quote">
+                <blockquote>
+                    "Turning data chaos into clarity — one dataset at a time."
+                </blockquote>
+            </div>
+            <div class="vision-description">
+                <h3>Empowering Data-Driven Decisions</h3>
+                <p>
+                    This application is designed to democratize data analysis, making it accessible to students, 
+                    analysts, and developers who need to quickly understand and visualize their data without 
+                    getting bogged down in the technical complexities of data cleaning.
+                </p>
+                <div class="target-audience">
+                    <div class="audience-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Students & Researchers</span>
+                    </div>
+                    <div class="audience-item">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Data Analysts</span>
+                    </div>
+                    <div class="audience-item">
+                        <i class="fas fa-code"></i>
+                        <span>Developers</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,191 @@
+{% extends 'cleaner/base.html' %}
+{% load static %}
+
+{% block title %}Cleanlytics - Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8 mt-16">
+    <div class="bg-white rounded-2xl shadow-2xl p-8 mb-8">
+        <h1 class="text-4xl font-bold text-gray-800 mb-2">Cleanlytics - Data Cleaning & Visualization</h1>
+        <p class="text-gray-600 mb-8">Upload your dataset, clean it, and generate beautiful visualizations</p>
+
+        <!-- Upload Section -->
+        <div id="upload-section" class="mb-8">
+            <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-blue-500 transition-colors">
+                <input type="file" id="file-input" accept=".csv,.xls,.xlsx" class="hidden">
+                <label for="file-input" class="cursor-pointer">
+                    <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                        <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <p class="mt-2 text-sm text-gray-600">
+                        <span class="font-semibold">Click to upload</span> or drag and drop
+                    </p>
+                    <p class="text-xs text-gray-500">CSV, XLS, or XLSX (Max 10MB)</p>
+                </label>
+            </div>
+            <div id="upload-progress" class="hidden mt-4">
+                <div class="flex items-center justify-center">
+                    <div class="loader"></div>
+                    <span class="ml-3 text-gray-600">Uploading...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preview Section -->
+        <div id="preview-section" class="hidden mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Data Preview</h2>
+            <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                <p class="text-sm text-gray-600">
+                    <span class="font-semibold">Rows:</span> <span id="row-count">0</span> | 
+                    <span class="font-semibold">Columns:</span> <span id="col-count">0</span>
+                </p>
+            </div>
+            <div class="overflow-x-auto">
+                <table id="preview-table" class="min-w-full divide-y divide-gray-200"></table>
+            </div>
+        </div>
+
+        <!-- Cleaning Controls -->
+        <div id="cleaning-section" class="hidden mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Data Cleaning Options</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Duplicate Rows -->
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <h3 class="font-semibold text-gray-700 mb-3">Duplicate Rows</h3>
+                    <label class="flex items-center mb-2">
+                        <input type="checkbox" id="remove-duplicates" checked class="mr-2">
+                        <span class="text-sm">Remove duplicate rows</span>
+                    </label>
+                    <select id="duplicate-keep" class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm">
+                        <option value="first">Keep first occurrence</option>
+                        <option value="last">Keep last occurrence</option>
+                    </select>
+                </div>
+
+                <!-- Missing Values -->
+                <div class="bg-gray-50 rounded-lg p-6">
+                    <h3 class="font-semibold text-gray-700 mb-3">Missing Values</h3>
+                    <label class="block mb-2 text-sm">
+                        Drop columns with missing % &gt;
+                        <input type="number" id="drop-threshold" value="50" min="0" max="100" class="w-20 px-2 py-1 border border-gray-300 rounded-md ml-2">
+                    </label>
+                    <select id="numeric-strategy" class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm mb-2">
+                        <option value="mean">Fill numeric with mean</option>
+                        <option value="median">Fill numeric with median</option>
+                        <option value="mode">Fill numeric with mode</option>
+                    </select>
+                    <select id="categorical-strategy" class="w-full px-3 py-2 border border-gray-300 rounded-md text-sm">
+                        <option value="mode">Fill categorical with mode</option>
+                        <option value="value">Fill with custom value</option>
+                    </select>
+                </div>
+            </div>
+            <button id="clean-btn" class="mt-6 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg transition-colors">
+                Clean Data
+            </button>
+        </div>
+
+        <!-- Chart Controls & Display -->
+        <div id="chart-section" class="hidden">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Visualization Controls</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                <!-- Bar Chart -->
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg p-4">
+                    <h3 class="font-semibold text-purple-800 mb-3">📊 Bar Chart</h3>
+                    <select id="bar-cat-col" class="w-full px-3 py-2 border border-purple-300 rounded-md text-sm mb-2">
+                        <option value="">Select category column</option>
+                    </select>
+                    <select id="bar-num-col" class="w-full px-3 py-2 border border-purple-300 rounded-md text-sm mb-2">
+                        <option value="">Select numeric column</option>
+                    </select>
+                    <select id="bar-agg-type" class="w-full px-3 py-2 border border-purple-300 rounded-md text-sm mb-2">
+                        <option value="sum">Sum</option>
+                        <option value="mean">Mean</option>
+                        <option value="count">Count</option>
+                    </select>
+                    <input type="number" id="bar-top-n" value="10" min="1" max="50" placeholder="Top N" class="w-full px-3 py-2 border border-purple-300 rounded-md text-sm">
+                </div>
+
+                <!-- Line Chart -->
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg p-4">
+                    <h3 class="font-semibold text-blue-800 mb-3">📈 Line Chart</h3>
+                    <select id="line-date-col" class="w-full px-3 py-2 border border-blue-300 rounded-md text-sm mb-2">
+                        <option value="">Select date column</option>
+                    </select>
+                    <select id="line-num-col" class="w-full px-3 py-2 border border-blue-300 rounded-md text-sm mb-2">
+                        <option value="">Select numeric column</option>
+                    </select>
+                    <select id="line-freq" class="w-full px-3 py-2 border border-blue-300 rounded-md text-sm">
+                        <option value="D">Daily</option>
+                        <option value="W">Weekly</option>
+                        <option value="M">Monthly</option>
+                    </select>
+                </div>
+
+                <!-- Histogram -->
+                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-lg p-4">
+                    <h3 class="font-semibold text-green-800 mb-3">📊 Histogram</h3>
+                    <select id="hist-num-col" class="w-full px-3 py-2 border border-green-300 rounded-md text-sm mb-2">
+                        <option value="">Select numeric column</option>
+                    </select>
+                    <input type="number" id="hist-bins" value="30" min="5" max="100" placeholder="Number of bins" class="w-full px-3 py-2 border border-green-300 rounded-md text-sm">
+                </div>
+
+                <!-- Pie Chart -->
+                <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-lg p-4">
+                    <h3 class="font-semibold text-orange-800 mb-3">🥧 Pie Chart</h3>
+                    <select id="pie-cat-col" class="w-full px-3 py-2 border border-orange-300 rounded-md text-sm mb-2">
+                        <option value="">Select category column</option>
+                    </select>
+                    <input type="number" id="pie-top-n" value="8" min="2" max="20" placeholder="Top N categories" class="w-full px-3 py-2 border border-orange-300 rounded-md text-sm">
+                </div>
+            </div>
+            <button id="generate-btn" class="bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-bold py-3 px-8 rounded-lg transition-all transform hover:scale-105">
+                🚀 Generate All Charts
+            </button>
+        </div>
+
+        <!-- Charts Display -->
+        <div id="charts-display" class="hidden">
+            <div class="bg-white rounded-2xl shadow-2xl p-8 mb-8">
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-6 gap-4">
+                    <h2 class="text-3xl font-bold text-gray-800">Generated Visualizations</h2>
+                    <button id="download-csv-btn" class="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-6 rounded-lg transition-colors">
+                        ⬇️ Download Cleaned CSV
+                    </button>
+                </div>
+                <div id="charts-loading" class="flex items-center justify-center py-20">
+                    <div class="loader"></div>
+                    <span class="ml-3 text-gray-600 text-lg">Generating charts...</span>
+                </div>
+                <div id="charts-grid" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="chart-container bg-gradient-to-br from-purple-50 to-white rounded-xl p-6 shadow-lg">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Bar Chart</h3>
+                        <img id="bar-chart-img" class="w-full rounded-lg" alt="Bar Chart">
+                    </div>
+                    <div class="chart-container bg-gradient-to-br from-blue-50 to-white rounded-xl p-6 shadow-lg">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Line Chart</h3>
+                        <img id="line-chart-img" class="w-full rounded-lg" alt="Line Chart">
+                    </div>
+                    <div class="chart-container bg-gradient-to-br from-green-50 to-white rounded-xl p-6 shadow-lg">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Histogram</h3>
+                        <img id="histogram-img" class="w-full rounded-lg" alt="Histogram">
+                    </div>
+                    <div class="chart-container bg-gradient-to-br from-orange-50 to-white rounded-xl p-6 shadow-lg">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Pie Chart</h3>
+                        <img id="pie-chart-img" class="w-full rounded-lg" alt="Pie Chart">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Summary -->
+        <div id="summary-section" class="hidden bg-white rounded-2xl shadow-2xl p-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Statistical Summary</h2>
+            <div id="summary-content" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'cleaner/js/app.js' %}"></script>
+{% endblock %}

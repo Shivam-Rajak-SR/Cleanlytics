@@ -1,0 +1,149 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Cleanlytics – Data Cleaning & Visualization{% endblock %}</title>
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'cleaner/css/style.css' %}">
+
+    <style>
+        html { scroll-behavior: smooth; }
+        section { scroll-margin-top: 80px; } /* space for navbar */
+    </style>
+</head>
+<body class="font-poppins">
+
+    <!-- Header / Navbar -->
+    <header class="fixed w-full bg-white shadow z-50">
+        <nav class="container mx-auto flex items-center justify-between py-4 px-4 md:px-0">
+            <div class="text-2xl font-bold text-blue-600">
+                <a href="{% url 'cleaner:index' %}" class="text-blue-600 hover:text-blue-800 transition-colors duration-300">Cleanlytics</a>
+            </div>
+
+            <!-- Desktop Menu -->
+            <ul class="hidden md:flex space-x-6">
+                <li><a href="{% url 'cleaner:index' %}" class="hover:text-blue-600">Home</a></li>
+                <li><a href="#features" class="hover:text-blue-600">Features</a></li>
+                <li><a href="#why-project" class="hover:text-blue-600">Why This Project</a></li>
+                <li><a href="#tech-stack" class="hover:text-blue-600">Tech Stack</a></li>
+                <li><a href="#contact" class="hover:text-blue-600">Contact</a></li>
+            </ul>
+
+            <!-- Mobile Hamburger -->
+            <div class="md:hidden flex items-center">
+                <button class="hamburger flex flex-col space-y-1" aria-label="Toggle menu">
+                    <span class="w-6 h-0.5 bg-gray-600"></span>
+                    <span class="w-6 h-0.5 bg-gray-600"></span>
+                    <span class="w-6 h-0.5 bg-gray-600"></span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <ul class="mobile-menu hidden flex-col bg-white w-full text-center space-y-4 py-4 border-t">
+            <li><a href="#home" class="nav-link block py-2">Home</a></li>
+            <li><a href="#features" class="nav-link block py-2">Features</a></li>
+            <li><a href="#why-project" class="nav-link block py-2">Why This Project</a></li>
+            <li><a href="#tech-stack" class="nav-link block py-2">Tech Stack</a></li>
+            <li><a href="#contact" class="nav-link block py-2">Contact</a></li>
+        </ul>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-24">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-100 py-10 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+<div>
+    <h3 class="font-bold text-lg mb-2">Building Something NEW!</h3>
+    <p class="text-gray-600 text-sm">Transforming the way we interact with data through innovative web applications.</p>
+    <div class="flex space-x-4 mt-4">
+        <!-- GitHub -->
+        <a href="https://github.com/Shivam-Rajak-SR" target="_blank" 
+           class="text-white bg-gray-800 hover:bg-gray-900 w-12 h-12 flex items-center justify-center rounded-full text-2xl transition-transform duration-300 transform hover:scale-110">
+            <i class="fab fa-github"></i>
+        </a>
+        <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/in/shivam-rajak-sr/" target="_blank" 
+       class="text-white bg-blue-600 hover:bg-blue-700 w-12 h-12 flex items-center justify-center rounded-full text-2xl transition-transform duration-300 transform hover:scale-110">
+        <i class="fab fa-linkedin"></i>
+    </a>
+        <!-- Twitter -->
+    <a href="https://www.threads.com/@shivam__rajak___" target="_blank" 
+       class="text-white bg-gray-800 hover:bg-gray-900 w-12 h-12 flex items-center justify-center rounded-full text-2xl font-bold transition-transform duration-300 transform hover:scale-110">
+        T
+    </a>
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/shivam__rajak___/" target="_blank" 
+           class="text-white bg-pink-500 hover:bg-pink-600 w-12 h-12 flex items-center justify-center rounded-full text-2xl transition-transform duration-300 transform hover:scale-110">
+            <i class="fab fa-instagram"></i>
+        </a>
+    </div>
+</div>
+
+
+
+
+                <div>
+                    <h4 class="font-semibold mb-2">Quick Links</h4>
+                    <ul class="space-y-1 text-gray-600">
+                        <li><a href="#home" class="hover:text-blue-600">Home</a></li>
+                        <li><a href="#features" class="hover:text-blue-600">Features</a></li>
+                        <li><a href="#why-project" class="hover:text-blue-600">About</a></li>
+                        <li><a href="#tech-stack" class="hover:text-blue-600">Technology</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-2">Project Info</h4>
+                    <ul class="space-y-1 text-gray-600">
+                        <li><a href="https://github.com/Shivam-Rajak-SR/Cleanlytics#readme" target="_blank" class="hover:text-blue-600">Documentation</a></li>
+                        <li><a href="https://www.postman.com/explore" target="_blank" class="hover:text-blue-600">API Reference</a></li>
+                        <li><a href="https://github.com/Shivam-Rajak-SR/Cleanlytics" target="_blank" class="text-blue-600 hover:text-blue-800 transition-colors duration-300">GitHub Repository</a></li>
+                        <li><a href="https://github.com/Shivam-Rajak-SR/Cleanlytics/releases" target="_blank" class="hover:text-blue-600">Release Notes</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-2">Connect</h4>
+                    <p class="text-gray-600 text-sm">Get in touch for collaboration opportunities or project inquiries.</p>
+                    <a href="mailto:rajaksbussiness@gmail.com" class="text-blue-600 font-semibold">rajaksbussiness@gmail.com</a>
+                </div>
+            </div>
+            <div class="text-center text-gray-500 text-sm mt-6">
+                Built with ❤️ using Python and Django | © 2025 Cleanlytics. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS -->
+    <script>
+        const hamburger = document.querySelector('.hamburger');
+        const mobileMenu = document.querySelector('.mobile-menu');
+
+        hamburger.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-menu .nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+
+</body>
+</html>
